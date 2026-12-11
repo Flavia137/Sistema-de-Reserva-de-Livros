@@ -1,0 +1,753 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f4f7fc;
+    color: #263449;
+}
+
+/* MENU LATERAL */
+
+.sidebar {
+    width: 245px;
+    height: 100vh;
+    background: #ffffff;
+    position: fixed;
+    left: 0;
+    top: 0;
+    padding: 28px 18px;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid #e8edf5;
+    z-index: 10;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 8px;
+    margin-bottom: 48px;
+}
+
+.logo > i {
+    color: #075bb5;
+    font-size: 32px;
+}
+
+.logo h2 {
+    color: #075bb5;
+    font-size: 21px;
+    font-weight: 750;
+}
+
+.logo span {
+    color: #8290a4;
+    font-size: 12px;
+}
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.menu-item {
+    width: 100%;
+    padding: 14px 16px;
+    border: none;
+    background: transparent;
+    color: #64748b;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    font-size: 15px;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.menu-item:hover,
+.menu-item.active {
+    background: #e8f1fc;
+    color: #075bb5;
+    font-weight: 600;
+}
+
+.menu-item i {
+    width: 20px;
+    font-size: 17px;
+}
+
+.logout-button {
+    margin-top: auto;
+    padding: 14px;
+    background: #fff1f1;
+    border: none;
+    border-radius: 10px;
+    color: #d64b4b;
+    font-size: 15px;
+    cursor: pointer;
+    text-align: left;
+}
+
+.logout-button i {
+    margin-right: 10px;
+}
+
+/* CONTEÚDO PRINCIPAL */
+
+.main-content {
+    margin-left: 245px;
+    padding: 30px 38px;
+    min-height: 100vh;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.topbar h1 {
+    color: #24364b;
+    font-size: 27px;
+}
+
+.topbar p {
+    color: #8290a4;
+    margin-top: 5px;
+}
+
+.user-profile {
+    position: relative;
+}
+
+.profile-button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid #e5eaf2;
+    background: white;
+    padding: 10px 14px;
+    border-radius: 12px;
+    color: #35465d;
+    cursor: pointer;
+}
+
+.profile-button i:first-child {
+    font-size: 23px;
+    color: #075bb5;
+}
+
+.profile-dropdown {
+    display: none;
+    position: absolute;
+    top: 52px;
+    right: 0;
+    width: 220px;
+    background: white;
+    padding: 17px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px #24364b20;
+    z-index: 20;
+}
+
+.profile-dropdown.active {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.profile-dropdown span {
+    color: #8290a4;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.profile-dropdown button {
+    border: none;
+    background: #fff1f1;
+    color: #d64b4b;
+    padding: 10px;
+    border-radius: 8px;
+    margin-top: 8px;
+    cursor: pointer;
+    text-align: left;
+}
+
+/* BANNER */
+
+.welcome-banner {
+    min-height: 220px;
+    background: linear-gradient(110deg, #075bb5, #287fd2);
+    border-radius: 18px;
+    padding: 32px 38px;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+    margin-bottom: 35px;
+}
+
+.banner-tag {
+    font-size: 11px;
+    letter-spacing: 2px;
+    opacity: 0.8;
+    font-weight: 600;
+}
+
+.welcome-banner h2 {
+    font-size: 29px;
+    margin: 12px 0;
+}
+
+.welcome-banner p {
+    max-width: 480px;
+    line-height: 1.6;
+    color: #e5f1ff;
+    font-size: 14px;
+}
+
+.welcome-banner button {
+    margin-top: 20px;
+    background: white;
+    color: #075bb5;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 9px;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.welcome-banner button i {
+    margin-left: 8px;
+}
+
+.banner-icon {
+    font-size: 105px;
+    color: #ffffff45;
+    padding: 0 30px;
+}
+
+/* SEÇÕES */
+
+.content-section {
+    margin-bottom: 40px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    font-size: 22px;
+    color: #263449;
+}
+
+.section-heading p {
+    color: #8290a4;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.text-button {
+    border: none;
+    background: transparent;
+    color: #075bb5;
+    font-weight: 650;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+/* PESQUISA */
+
+.search-box {
+    display: flex;
+    align-items: center;
+    background: white;
+    border: 1px solid #e5eaf2;
+    border-radius: 11px;
+    padding: 5px 12px;
+    margin-bottom: 25px;
+    max-width: 650px;
+}
+
+.search-box i {
+    color: #8290a4;
+    margin: 0 9px;
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 0;
+    padding: 11px 5px;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    color: #263449;
+}
+
+.search-box button {
+    background: #075bb5;
+    color: white;
+    border: none;
+    padding: 10px 17px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* LIVROS */
+
+.books-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
+    gap: 20px;
+}
+
+.book-card {
+    background: white;
+    border: 1px solid #e9edf4;
+    border-radius: 14px;
+    padding: 16px;
+    transition: 0.2s;
+}
+
+.book-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px #1c355015;
+}
+
+.book-cover {
+    height: 190px;
+    background: #eaf2fc;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 15px;
+    overflow: hidden;
+}
+
+.book-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.book-cover i {
+    font-size: 55px;
+    color: #075bb5;
+}
+
+.book-card h3 {
+    color: #263449;
+    font-size: 16px;
+    line-height: 1.4;
+    margin-bottom: 6px;
+}
+
+.book-author {
+    color: #8290a4;
+    font-size: 13px;
+    margin-bottom: 9px;
+}
+
+.book-stock {
+    color: #55708e;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.book-button {
+    width: 100%;
+    padding: 11px;
+    border: none;
+    border-radius: 8px;
+    background: #075bb5;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.book-button:hover {
+    background: #06488e;
+}
+
+.book-button:disabled {
+    background: #aab5c3;
+    cursor: not-allowed;
+}
+
+.status-message {
+    color: #8290a4;
+    margin: 12px 0;
+    font-size: 14px;
+}
+
+/* RESERVAS */
+
+.reservations-list {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.reservation-card {
+    background: white;
+    border: 1px solid #e9edf4;
+    border-radius: 12px;
+    padding: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.reservation-card h3 {
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.reservation-card p {
+    color: #8290a4;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.cancel-button {
+    border: none;
+    border-radius: 8px;
+    background: #fff1f1;
+    color: #d64b4b;
+    padding: 10px 14px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.cancel-button:hover {
+    background: #ffe1e1;
+}
+
+.empty-state {
+    background: white;
+    border-radius: 12px;
+    padding: 35px 20px;
+    text-align: center;
+    color: #8290a4;
+    grid-column: 1 / -1;
+}
+
+.empty-state i {
+    font-size: 35px;
+    color: #9bb8d9;
+    margin-bottom: 12px;
+}
+
+/* BENEFÍCIOS E RODAPÉ */
+
+.benefits {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+    margin-top: 45px;
+}
+
+.benefit-card {
+    background: white;
+    border: 1px solid #e9edf4;
+    border-radius: 13px;
+    padding: 22px;
+}
+
+.benefit-card i {
+    color: #075bb5;
+    font-size: 23px;
+    margin-bottom: 13px;
+}
+
+.benefit-card h3 {
+    font-size: 15px;
+    margin-bottom: 7px;
+}
+
+.benefit-card p {
+    color: #8290a4;
+    font-size: 13px;
+}
+
+footer {
+    text-align: center;
+    color: #9aa6b5;
+    font-size: 12px;
+    padding: 35px 0 10px;
+}
+
+/* LOGIN E CADASTRO */
+
+.auth-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #eaf2fc, #f7f9fd);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 430px;
+}
+
+.auth-brand {
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+.auth-brand i {
+    font-size: 42px;
+    color: #075bb5;
+}
+
+.auth-brand h1 {
+    color: #075bb5;
+    font-size: 29px;
+    margin-top: 8px;
+}
+
+.auth-brand p {
+    color: #8290a4;
+    font-size: 13px;
+}
+
+.auth-card {
+    background: white;
+    padding: 32px;
+    border-radius: 17px;
+    box-shadow: 0 10px 35px #1d477014;
+}
+
+.auth-card h2 {
+    color: #263449;
+    font-size: 23px;
+}
+
+.auth-subtitle {
+    color: #8290a4;
+    font-size: 14px;
+    margin: 8px 0 24px;
+}
+
+.auth-card label {
+    display: block;
+    color: #35465d;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 15px 0 7px;
+}
+
+.auth-input {
+    display: flex;
+    align-items: center;
+    border: 1px solid #dfe6ef;
+    border-radius: 9px;
+    padding: 0 12px;
+}
+
+.auth-input i {
+    color: #8290a4;
+    font-size: 14px;
+}
+
+.auth-input input {
+    width: 100%;
+    padding: 13px 10px;
+    border: none;
+    outline: none;
+    font-size: 14px;
+}
+
+.auth-button {
+    width: 100%;
+    background: #075bb5;
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 9px;
+    margin-top: 23px;
+    font-size: 15px;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.auth-button:hover {
+    background: #06488e;
+}
+
+.auth-button:disabled {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+.auth-link {
+    text-align: center;
+    color: #8290a4;
+    font-size: 13px;
+    margin-top: 22px;
+}
+
+.auth-link a {
+    color: #075bb5;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.form-message {
+    font-size: 13px;
+    margin-top: 12px;
+    text-align: center;
+}
+
+.form-message.error {
+    color: #d64b4b;
+}
+
+.form-message.success {
+    color: #16834a;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 900px) {
+    .sidebar {
+        width: 205px;
+    }
+
+    .main-content {
+        margin-left: 205px;
+        padding: 25px;
+    }
+
+    .benefits {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding: 15px;
+    }
+
+    .logo {
+        margin-bottom: 15px;
+    }
+
+    .menu {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 6px;
+    }
+
+    .menu-item {
+        padding: 11px 8px;
+        font-size: 13px;
+    }
+
+    .logout-button {
+        margin-top: 12px;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 20px 15px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .topbar h1 {
+        font-size: 21px;
+    }
+
+    .profile-button {
+        padding: 9px;
+        font-size: 12px;
+    }
+
+    .welcome-banner {
+        padding: 25px;
+    }
+
+    .welcome-banner h2 {
+        font-size: 23px;
+    }
+
+    .banner-icon {
+        display: none;
+    }
+
+    .books-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .book-card {
+        padding: 10px;
+    }
+
+    .book-cover {
+        height: 145px;
+    }
+
+    .reservation-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .cancel-button {
+        width: 100%;
+    }
+}
+
+/* BOTÃO DE LIVRO JÁ RESERVADO */
+.book-button.reserved {
+    background: #198754;
+    color: #ffffff;
+    border: 1px solid #198754;
+    cursor: default;
+    opacity: 1;
+}
+
+.book-button.reserved:hover {
+    background: #157347;
+}
+
+.reserved-button {
+    background-color: #198754 !important;
+    color: white !important;
+    border: none;
+    cursor: pointer;
+}
+
+.reserved-button:hover {
+    background-color: #146c43 !important;
+}
