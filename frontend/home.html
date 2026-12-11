@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReserveBook - Biblioteca Digital</title>
+
+    <link rel="stylesheet" href="style_home.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="logo">
+            <i class="fa-solid fa-book-open"></i>
+            <div>
+                <h2>ReserveBook</h2>
+                <span>Biblioteca Digital</span>
+            </div>
+        </div>
+
+        <nav class="menu">
+            <button class="menu-item active" data-section="inicio">
+                <i class="fa-solid fa-house"></i>
+                Início
+            </button>
+
+            <button class="menu-item" data-section="explorar">
+                <i class="fa-solid fa-compass"></i>
+                Explorar
+            </button>
+
+            <button class="menu-item" data-section="livros">
+                <i class="fa-solid fa-book"></i>
+                Meus Livros
+            </button>
+
+            <button class="menu-item" data-section="reservas">
+                <i class="fa-solid fa-bookmark"></i>
+                Minhas Reservas
+            </button>
+        </nav>
+
+        <button class="logout-button" id="btnLogout">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Sair da conta
+        </button>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1 id="welcomeTitle">Olá!</h1>
+                <p>Encontre seu próximo livro favorito.</p>
+            </div>
+
+            <div class="user-profile" id="userProfile">
+                <button class="profile-button" id="profileButton">
+                    <i class="fa-solid fa-circle-user"></i>
+                    <span id="userName">Usuário</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+
+                <div class="profile-dropdown" id="profileDropdown">
+                    <strong id="profileName">Usuário</strong>
+                    <span id="profileEmail">email@email.com</span>
+                    <button id="profileLogout">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        Sair da conta
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <section class="welcome-banner">
+            <div>
+                <span class="banner-tag">SUA BIBLIOTECA DIGITAL</span>
+                <h2>Uma boa leitura muda tudo!</h2>
+                <p>Explore os livros disponíveis e faça sua reserva de maneira simples e rápida.</p>
+                <button id="exploreButton">
+                    Explorar livros
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <div class="banner-icon">
+                <i class="fa-solid fa-book-open-reader"></i>
+            </div>
+        </section>
+
+        <section class="content-section" id="section-inicio">
+            <div class="section-heading">
+                <div>
+                    <h2>Livros em destaque</h2>
+                    <p>Confira os livros disponíveis na biblioteca.</p>
+                </div>
+                <button class="text-button" id="seeAll">Ver todos</button>
+            </div>
+
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="searchInput" placeholder="Buscar livro por título ou autor...">
+                <button id="btnSearch">Buscar</button>
+            </div>
+
+            <p id="homeMessage" class="status-message"></p>
+            <div class="books-grid" id="booksGrid"></div>
+        </section>
+
+        <section class="content-section hidden" id="section-explorar">
+            <div class="section-heading">
+                <div>
+                    <h2>Explorar livros</h2>
+                    <p>Veja todos os livros cadastrados na biblioteca.</p>
+                </div>
+            </div>
+
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="exploreSearch" placeholder="Buscar por título ou autor...">
+            </div>
+
+            <div class="books-grid" id="exploreGrid"></div>
+        </section>
+
+        <section class="content-section hidden" id="section-livros">
+            <div class="section-heading">
+                <div>
+                    <h2>Meus Livros</h2>
+                    <p>Livros que você já reservou.</p>
+                </div>
+            </div>
+
+            <div class="books-grid" id="myBooksGrid"></div>
+        </section>
+
+        <section class="content-section hidden" id="section-reservas">
+            <div class="section-heading">
+                <div>
+                    <h2>Minhas Reservas</h2>
+                    <p>Acompanhe e gerencie suas reservas.</p>
+                </div>
+            </div>
+
+            <div class="reservations-list" id="reservationsList"></div>
+        </section>
+
+        <section class="benefits">
+            <div class="benefit-card">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <h3>Busca rápida</h3>
+                <p>Encontre livros facilmente.</p>
+            </div>
+
+            <div class="benefit-card">
+                <i class="fa-solid fa-bookmark"></i>
+                <h3>Reservas online</h3>
+                <p>Reserve seus livros pelo site.</p>
+            </div>
+
+            <div class="benefit-card">
+                <i class="fa-solid fa-laptop"></i>
+                <h3>Acesso em qualquer lugar</h3>
+                <p>Use pelo computador ou celular.</p>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2026 ReserveBook - Biblioteca Digital</p>
+        </footer>
+
+    </main>
+
+    <script src="script_home.js"></script>
+</body>
+</html>

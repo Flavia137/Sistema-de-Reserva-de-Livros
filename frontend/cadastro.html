@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro - ReserveBook</title>
+    <link rel="stylesheet" href="style_home.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="auth-page">
+
+    <main class="auth-container">
+        <div class="auth-brand">
+            <i class="fa-solid fa-book-open"></i>
+            <h1>ReserveBook</h1>
+            <p>Biblioteca Digital</p>
+        </div>
+
+        <section class="auth-card">
+            <h2>Crie sua conta</h2>
+            <p class="auth-subtitle">Cadastre-se para reservar seus livros.</p>
+
+            <form id="cadastroForm">
+                <label for="nome">Nome completo</label>
+                <div class="auth-input">
+                    <i class="fa-regular fa-user"></i>
+                    <input type="text" id="nome" placeholder="Digite seu nome" required>
+                </div>
+
+                <label for="email">E-mail</label>
+                <div class="auth-input">
+                    <i class="fa-regular fa-envelope"></i>
+                    <input type="email" id="email" placeholder="Digite seu e-mail" required>
+                </div>
+
+                <label for="senha">Senha</label>
+                <div class="auth-input">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="senha" placeholder="Crie uma senha" minlength="6" required>
+                </div>
+
+                <label for="confirmarSenha">Confirmar senha</label>
+                <div class="auth-input">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="confirmarSenha" placeholder="Digite a senha novamente" required>
+                </div>
+
+                <button type="submit" class="auth-button" id="cadastroButton">
+                    Criar conta
+                </button>
+
+                <p id="cadastroMessage" class="form-message"></p>
+            </form>
+
+            <p class="auth-link">
+                Já tem uma conta?
+                <a href="login.html">Entrar</a>
+            </p>
+        </section>
+    </main>
+
+    <script>
+        const API = "http://localhost:3000";
+
+        document.getElementById("cadastroForm").addEventListener("submit", async function(event) {
+            event.preventDefault();
+
+            const nome = document.getElementById("nome").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const senha = document.getElementById("senha").value;
+            const confirmarSenha = document.getElementById("confirmarSenha").value;
+
+            const button = document.getElementById("cadastroButton");
+            const message = document.getElementById("cadastroMessage");
+
+            message.textContent = "";
+
+            if (senha.length < 6) {
+                message.textContent = "A senha deve ter pelo menos 6 caracteres.";
+                message.className = "form-message error";
+                return;
+            }
+
+            if (senha !== confirmarSenha) {
+                message.textContent = "As senhas não são iguais.";
+                message.className = "form-message error";
+                return;
+            }
+
+            button.disabled = true;
+            button.textContent = "Cadastrando...";
+
+            try {
+                const response = await fetch(`${API}/usuarios/cadastro`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ nome, email, senha })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || "Não foi possível realizar o cadastro.");
+                }
+
+                message.textContent = "Cadastro realizado com sucesso! Redirecionando...";
+                message.className = "form-message success";
+
+                setTimeout(() => {
+                    window.location.href = "login.html";
+                }, 1500);
+
+            } catch (error) {
+                message.textContent = error.message || "Erro ao conectar com o servidor.";
+                message.className = "form-message error";
+            } finally {
+                button.disabled = false;
+                button.textContent = "Criar conta";
+            }
+        });
+    </script>
+
+</body>
+</html>
